@@ -399,10 +399,38 @@ p {
   border-radius: 8px;
 }
 
-.gallery-placeholder p {
-  color: var(--purple);
-  font-weight: 700;
+
+/* STUDENT GALLERY IMAGE DISPLAY */
+.gallery-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
+
+.gallery-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.gallery-caption {
+  padding: 12px;
+}
+
+.gallery-caption h3 {
+  color: var(--purple);
+  font-size: 16px;
+}
+
+.gallery-caption p {
+  font-size: 13px;
+}
+
 
 /* HOSTEL */
 
