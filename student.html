@@ -824,60 +824,83 @@ if (attendanceError) {
     </div>
   `).join("");
 }
+ 
   // LOAD STUDENT LEARNING MATERIALS
 
-const materialsContainer = document.getElementById("myLearningMaterials");
+  const materialsContainer = document.getElementById("myLearningMaterials");
 
-materialsContainer.textContent = "Loading learning materials...";
+  materialsContainer.textContent = "Loading learning materials...";
 
-const { data: materials, error: materialsError } = await db
-  .from("LearningMaterials")
-  .select("title, description, course, file_url, created_at")
-  .eq("is_active", true)
-  .order("created_at", { ascending: false });
+  const { data: materials, error: materialsError } = await db
+    .from("LearningMaterials")
+    .select("title, description, course, file_url, created_at")
+    .eq("is_active", true)
+    .order("created_at", { ascending: false });
 
-if (materialsError) {
-  materialsContainer.textContent =
-    "Unable to load learning materials: " + materialsError.message;
-console.log("Student course:", data.Course);
-console.log("Materials error:", materialsError);
-console.log("Materials returned:", materials);
-console.log("Matching materials:", matchingMaterials);
-} else {
-  const studentCourse = String(data.Course || "").toLowerCase();
-
-  const matchingMaterials = (materials || []).filter(material => {
-    const materialCourse = String(material.course || "").toLowerCase();
-
-    return materialCourse === studentCourse ||
-           materialCourse === "all courses";
-  });
-
-  if (matchingMaterials.length === 0) {
+  if (materialsError) {
+    console.error("Learning materials error:", materialsError);
     materialsContainer.textContent =
-      "No learning materials available for your course yet.";
+      "Unable to load learning materials: " + materialsError.message;
 
   } else {
-    materialsContainer.innerHTML = matchingMaterials.map(material => {
-      const safeUrl = /^https:\/\/[^\s"'<>]+$/i.test(material.file_url || "")
-        ? escapePaymentText(material.file_url)
-        : "";
 
-      return `
-        <div class="detail">
-          <strong>${escapePaymentText(material.title)}</strong>
-          <p>${escapePaymentText(material.description)}</p>
-          <p>Course: ${escapePaymentText(material.course)}</p>
-          ${
-            safeUrl
-              ? `<p><a href="${safeUrl}" target="_blank" rel="noopener noreferrer">Open Learning Material</a></p>`
-              : "<p>Material link unavailable.</p>"
-          }
-        </div>
-      `;
-    }).join("");
+    const normalizeCourse = (course) =>
+      String(course || "")
+        .trim()
+        .toLowerCase()
+        .replace(/^diploma\s+in\s+/, "")
+        .replace(/\blashes\b/g, "eyelash")
+        .replace(/\s*&\s*/g, " and ")
+        .replace(/\s+/g, " ");
+
+    const courseAliases = {
+      "makeup artistry": "makeup and gele artistry",
+      "professional braiding course": "braiding",
+      "facials and aesthetic therapy": "facials and aesthetics therapy"
+    };
+
+    const studentCourseName = normalizeCourse(data.Course);
+
+    const studentCourse =
+      courseAliases[studentCourseName] || studentCourseName;
+
+    const matchingMaterials = (materials || []).filter(material => {
+      const materialCourse = normalizeCourse(material.course);
+
+      return materialCourse === studentCourse ||
+             materialCourse === "all courses";
+    });
+
+    console.log("Student course:", data.Course);
+    console.log("Normalised course:", studentCourse);
+    console.log("Matching materials:", matchingMaterials);
+
+    if (matchingMaterials.length === 0) {
+      materialsContainer.textContent =
+        "No learning materials available for your course yet.";
+
+    } else {
+      materialsContainer.innerHTML = matchingMaterials.map(material => {
+        const safeUrl = /^https:\/\/[^\s"'<>]+$/i.test(material.file_url || "")
+          ? escapePaymentText(material.file_url)
+          : "";
+
+        return `
+          <div class="detail">
+            <strong>${escapePaymentText(material.title)}</strong>
+            <p>${escapePaymentText(material.description)}</p>
+            <p>Course: ${escapePaymentText(material.course)}</p>
+            ${
+              safeUrl
+                ? `<p><a href="${safeUrl}" target="_blank" rel="noopener noreferrer">Open Learning Material</a></p>`
+                : "<p>Material link unavailable.</p>"
+            }
+          </div>
+        `;
+      }).join("");
+    }
   }
-  }
+
 
   
 // CHECK WHETHER STUDENT HAS ACCEPTED POLICY VERSION 1.0
