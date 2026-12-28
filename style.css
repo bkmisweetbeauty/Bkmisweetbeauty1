@@ -340,9 +340,18 @@ p {
   transition: transform 0.25s;
 }
 
-.course-card:hover {
-  transform: translateY(-5px);
+
+/* COURSE FLYER SIZE AND DISPLAY */
+.course-flyer {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  background: #ffffff;
 }
+
 
 .course-content {
   padding: 25px;
