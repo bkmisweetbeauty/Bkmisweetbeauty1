@@ -1,251 +1,63 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1438334188414574');
-fbq('track', 'PageView');
-</script>
-<!-- End Meta Pixel Code -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#54206f">
 
-<meta name="description" content="Looking for a cosmetology or beauty school in Lagos? BKMI-Sweetbeauty in Yaba offers practical training in hairdressing, makeup, braiding, wig making, nails and aesthetics. Explore courses and enrol today.">
+  <title>Cosmetology &amp; Beauty School in Lagos | BKMI-Sweetbeauty</title>
 
-<title>Cosmetology & Beauty School in Lagos | BKMI-Sweetbeauty</title>
+  <meta name="description" content="Looking for a cosmetology school in Lagos? BKMI-Sweetbeauty in Yaba offers practical beauty training in cosmetology, hairdressing, makeup, braiding, wig making, nails, brows and aesthetics. Explore courses and apply for admission.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bkmisweetbeautyacademy.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BKMI-Sweetbeauty Cosmetology School">
+  <meta property="og:title" content="Cosmetology &amp; Beauty School in Lagos | BKMI-Sweetbeauty">
+  <meta property="og:description" content="Build professional beauty skills at BKMI-Sweetbeauty Cosmetology School in Yaba, Lagos. Explore practical training programmes and apply for admission.">
+  <meta property="og:url" content="https://bkmisweetbeautyacademy.com/">
+  <meta property="og:image" content="https://bkmisweetbeautyacademy.com/bkmi-header-logo.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cosmetology &amp; Beauty School in Lagos | BKMI-Sweetbeauty">
+  <meta name="twitter:description" content="Professional practical beauty training in Yaba, Lagos. Explore courses at BKMI-Sweetbeauty.">
+  <meta name="twitter:image" content="https://bkmisweetbeautyacademy.com/bkmi-header-logo.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "BKMI-Sweetbeauty Cosmetology School",
+    "url": "https://bkmisweetbeautyacademy.com/",
+    "logo": "https://bkmisweetbeautyacademy.com/bkmi-header-logo.png",
+    "description": "Professional cosmetology and beauty training school in Yaba, Lagos, Nigeria.",
+    "telephone": "+2347037115801",
+    "email": "admin@bkmisweetbeautyacademy.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "37, Old Yaba Road by Adekunle Bus Stop",
+      "addressLocality": "Yaba",
+      "addressRegion": "Lagos",
+      "addressCountry": "NG"
+    },
+    "sameAs": [
+      "https://www.instagram.com/bkmi_sweetbeauty_hairacademy/",
+      "https://www.facebook.com/bkmi-sweetbeauty-hairacademy/",
+      "https://www.tiktok.com/@bkmisweetbeauty",
+      "https://youtube.com/@bkmisweetbeauty"
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" href="style.css">
 
-  <style>
-    .course-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-      margin-top: 30px;
-    }
-
-    .course-card {
-      background: #fff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 3px 14px rgba(0,0,0,.08);
-    }
-
-    .course-flyer {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      background: #f1e8f6;
-    }
-
-    .course-content {
-      padding: 20px;
-    }
-
-    .course-content h3 {
-      color: #54206f;
-      margin-top: 0;
-    }
-
-    .course-price {
-      color: #54206f;
-      font-weight: bold;
-    }
-
-    .early-price {
-      color: #168348;
-      font-weight: bold;
-    }
-
-    .course-apply {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 12px 22px;
-      background: #54206f;
-      color: #ffffff !important;
-      text-decoration: none !important;
-      font-size: 15px;
-      font-weight: bold;
-      text-align: center;
-      border-radius: 6px;
-      border: 2px solid #54206f;
-      cursor: pointer;
-    }
-
-    .course-loading {
-      text-align: center;
-      padding: 25px;
-    }
-
-    /* STUDENT GALLERY */
-    .gallery-grid {
-  display: flex;
-  gap: 20px;
-  margin-top: 30px;
-  overflow-x: auto;
-  padding: 10px 5px 20px;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-
-.gallery-card {
-  flex: 0 0 280px;
-  scroll-snap-align: start;
-}
-
-    .gallery-card {
-      background: #ffffff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 3px 14px rgba(0,0,0,.08);
-    }
-
-    .gallery-image {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      display: block;
-      background: #f1e8f6;
-    }
-
-    .gallery-caption {
-      padding: 15px;
-    }
-
-    .gallery-caption h3 {
-      color: #54206f;
-      font-size: 17px;
-      margin: 0 0 8px;
-    }
-
-    .gallery-category {
-      color: #54206f;
-      font-weight: bold;
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    .gallery-description {
-      font-size: 14px;
-      line-height: 1.6;
-    } 
-    /* YOUTUBE VIDEO GALLERY */
-
-.video-grid {
-  display: flex;
-  gap: 20px;
-  margin-top: 30px;
-  overflow-x: auto;
-  padding: 10px 5px 20px;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-
-.video-card {
-  flex: 0 0 320px;
-  scroll-snap-align: start;
-}
-.video-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  background: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 3px 14px rgba(0,0,0,.08);
-}
-
-.video-thumbnail {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
-
-.video-caption {
-  padding: 15px;
-}
-
-.video-caption h3 {
-  color: #54206f;
-  font-size: 17px;
-  margin: 0 0 8px;
-}
-
-.video-category {
-  color: #54206f;
-  font-weight: bold;
-  font-size: 13px;
-}
-
-.video-play {
-  color: #54206f;
-  font-weight: bold;
-  margin-top: 10px;
-}
-/* STUDENT PHOTO ENLARGEMENT */
-.gallery-image {
-  cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.gallery-image:hover {
-  transform: scale(1.03);
-}
-
-.gallery-lightbox {
-  display: none;
-  position: fixed;
-  z-index: 9999;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.92);
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.gallery-lightbox.active {
-  display: flex;
-}
-
-.gallery-lightbox img {
-  max-width: 95%;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 8px;
-}
-
-.gallery-lightbox-close {
-  position: absolute;
-  top: 15px;
-  right: 22px;
-  color: white;
-  font-size: 38px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-    .gallery-loading,
-    .gallery-empty {
-      text-align: center;
-      padding: 25px;
-      grid-column: 1 / -1;
-    }
-  </style>
+  <!-- KEEP YOUR EXISTING META PIXEL SCRIPT HERE -->
 </head>
+
+<body>
 
 <body>
 
@@ -282,7 +94,7 @@ fbq('track', 'PageView');
   <div class="container hero-content">
     <p class="eyebrow">WELCOME TO BKMI-SWEETBEAUTY</p>
     
-<h1>Cosmetology &amp; Beauty Training School in Yaba, Lagos</h1>
+<h1>Cosmetology and Beauty School in Lagos – BKMI-Sweetbeauty, Yaba</h1>
 <p>Get professional, practical training in cosmetology, hairdressing, braiding, makeup artistry, wig making, nail technology and beauty aesthetics at BKMI-Sweetbeauty Cosmetology School. Build your skills, confidence and career with us.</p>
 <div class="hero-buttons">
 
@@ -309,12 +121,15 @@ fbq('track', 'PageView');
 
     <p class="eyebrow">ABOUT OUR SCHOOL</p>
 
-    <h2>Where Beauty Passion Becomes Professional Excellence!</h2>
+  <h2>Professional Cosmetology and Beauty Training in Lagos</h2>
 
     <p>
-      Welcome to <strong>BKMI-Sweetbeauty Cosmetology School</strong>,
-      a Government-Approved beauty training academy located in Yaba, Lagos.
-    </p>
+  Welcome to <strong>BKMI-Sweetbeauty Cosmetology School</strong>,
+  a beauty training school located at 37, Old Yaba Road by Adekunle
+  Bus Stop, Yaba, Lagos, Nigeria. We provide practical, career-focused
+  training for individuals who want to develop professional skills
+  in the beauty industry.
+</p>
 
     <p>
       We transform passion into professional skills through practical,
@@ -376,9 +191,13 @@ fbq('track', 'PageView');
 <section class="section courses-section" id="courses">
   <div class="container">
     <p class="eyebrow">OUR TRAINING PROGRAMMES</p>
-    <h2>Courses Offered</h2>
-    <p>Choose a professional beauty course and begin building your future.</p>
-
+   <h2>Professional Beauty Courses in Lagos</h2>
+<p>
+  Explore professional cosmetology and beauty training programmes
+  at BKMI-Sweetbeauty in Yaba, Lagos. Choose a course in hairdressing,
+  cosmetology, braiding, makeup artistry, wig making, nail technology,
+  barbering, brows and eyelashes, or facials and aesthetics.
+</p>
     <div id="publicCourses" class="course-grid">
       <p class="course-loading">Loading our courses...</p>
     </div>
@@ -466,7 +285,7 @@ fbq('track', 'PageView');
 <section class="section contact-section" id="contact">
   <div class="container">
     <p class="eyebrow">GET IN TOUCH</p>
-    <h2>Contact BKMI-Sweetbeauty</h2>
+   <h2>Contact Our Cosmetology School in Yaba, Lagos</h2>
 
     <div class="contact-details">
       <p><strong>School:</strong> BKMI-Sweetbeauty Cosmetology School</p>
