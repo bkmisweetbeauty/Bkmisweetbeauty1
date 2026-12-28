@@ -839,7 +839,10 @@ const { data: materials, error: materialsError } = await db
 if (materialsError) {
   materialsContainer.textContent =
     "Unable to load learning materials: " + materialsError.message;
-
+console.log("Student course:", data.Course);
+console.log("Materials error:", materialsError);
+console.log("Materials returned:", materials);
+console.log("Matching materials:", matchingMaterials);
 } else {
   const studentCourse = String(data.Course || "").toLowerCase();
 
