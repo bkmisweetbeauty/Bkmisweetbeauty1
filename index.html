@@ -106,9 +106,8 @@
 <section class="admission-banner">
   <div class="container">
     <p class="eyebrow">2027 ADMISSIONS</p>
-    <h2>EARLY BIRD ENROLMENT IS OPEN!</h2>
-    <p>Enjoy special discounted enrolment fees when you register before 31 December 2026.</p>
-    <h3>OFFER CLOSES: 31 DECEMBER 2026</h3>
+    <h2>ADMISSIONS NOW OPEN!</h2>
+    <p>Take the first step towards building a successful career in the beauty industry. Get professional, practical training at BKMI-Sweetbeauty Cosmetology School.</p>
     <p class="admission-date">NEW YEAR ADMISSION: 18 JANUARY 2027</p>
     <a href="#admissions" class="button button-light">Apply Today</a>
   </div>
@@ -419,9 +418,8 @@ async function loadPublicCourses() {
           <h3>${name}</h3>
           <p>${description}</p>
           <p><strong>Duration:</strong> ${duration}</p>
-          <p class="course-price"><strong>Regular fee:</strong> ${formatCourseFee(course.Course_fee)}</p>
-          <p class="early-price"><strong>Early bird fee:</strong> ${formatCourseFee(course.Early_Bird_Fee)}</p>
-          ${detailsLink}
+         <p class="course-price"><strong>Course fee:</strong> ${formatCourseFee(course.Course_fee)}</p>
+           ${detailsLink}
           <a class="course-apply" href="#admissions" data-course-name="${name}">ENROL NOW</a>
         </div>
       </article>
